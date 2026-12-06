@@ -1,6 +1,6 @@
 # Through the Years
 
-Muskaan & Kartikeya, from Class 6 to forever. Here's to eternity.
+Muskaan & Kartikeya, from Grade 5 to forever. Here's to eternity.
 
 A 44-second film cut to music, with a small custom player:
 
