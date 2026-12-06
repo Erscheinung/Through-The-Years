@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Muskaan &amp; Kartikeya · Through the Years</title>
+<meta name="description" content="From Class 6 to forever. Here's to eternity.">
+<meta property="og:title" content="Muskaan & Kartikeya · Through the Years">
+<meta property="og:description" content="From Class 6 to forever. Here's to eternity.">
+<meta property="og:image" content="poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e8c27a;--gold2:#f6dfae;--ink:#120d0a;--cream:#f7eee2;--rose:#e9a2a6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--cream);overflow:hidden;font-family:"Cormorant Garamond",Didot,Georgia,serif;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#22170f 0%,#0b0806 75%)}
+#stage.idle{cursor:none}
+.film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .18s linear;background:transparent}
+#rev{opacity:0}
+#stage.reversing #rev{opacity:1}#stage.reversing #fwd{opacity:0}
+/* rewind tint */
+#tint{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(25,14,4,.55) 100%);mix-blend-mode:multiply}
+#stage.reversing #tint{opacity:1}
+#revtag{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-style:italic;font-size:19px;letter-spacing:.06em;color:var(--gold2);opacity:0;transition:opacity .4s;pointer-events:none;text-shadow:0 1px 8px #000}
+#stage.reversing #revtag{opacity:.9}
+#revtag span{display:inline-block;animation:spin 1.6s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* chrome */
+#chrome{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(16px,4vw,56px) clamp(14px,2.6vh,28px);background:linear-gradient(to top,rgba(8,5,3,.82),rgba(8,5,3,0));transition:opacity .5s,transform .5s}
+#stage.idle #chrome{opacity:0;transform:translateY(10px);pointer-events:none}
+#thread{position:relative;height:46px;cursor:pointer;touch-action:none}
+#thread svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#base{stroke:rgba(232,194,122,.28);stroke-width:1.4;fill:none}
+#prog{stroke:var(--gold);stroke-width:2.2;fill:none;filter:drop-shadow(0 0 4px rgba(246,200,120,.75))}
+.bead{fill:#0f0a07;stroke:var(--gold);stroke-width:1.4;transition:r .2s}
+.bead.done{fill:var(--gold)}
+#heart{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;filter:drop-shadow(0 0 6px rgba(255,170,160,.9));transition:transform .2s}
+#thread:hover #heart{transform:scale(1.25)}
+#tip{position:absolute;bottom:44px;transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:rgba(20,13,9,.85);border:1px solid rgba(232,194,122,.35);font-size:15px;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
+#thread:hover #tip{opacity:1}
+#row{display:flex;align-items:center;gap:clamp(8px,1.6vw,18px);margin-top:4px}
+.btn{appearance:none;border:1px solid rgba(232,194,122,.38);background:rgba(25,16,10,.55);color:var(--cream);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .15s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:0}
+.btn:hover{background:rgba(232,194,122,.18);border-color:var(--gold)}
+.btn:active{transform:scale(.94)}
+.btn.big{width:54px;height:54px}
+.btn.on{background:rgba(232,194,122,.28);border-color:var(--gold)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.btn.big svg{width:24px;height:24px}
+#rate{min-width:46px;text-align:center;font-size:18px;font-style:italic;color:var(--gold2);cursor:pointer;user-select:none}
+#time{font-size:17px;letter-spacing:.04em;color:rgba(247,238,226,.78);font-variant-numeric:tabular-nums}
+#chap{font-style:italic;font-size:19px;color:var(--gold2);opacity:.9}
+.sp{flex:1}
+#keys{font-size:14px;opacity:.5;letter-spacing:.03em}
+@media (max-width:700px){#keys,#chap{display:none}.btn{width:38px;height:38px}.btn.big{width:48px;height:48px}}
+
+/* cards */
+.card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:5;transition:opacity .9s ease,visibility .9s}
+.card.hide{opacity:0;visibility:hidden}
+.card .bg{position:absolute;inset:-40px;background:url(poster.jpg) center/cover;filter:blur(22px) brightness(.38) saturate(1.1);transform:scale(1.08)}
+.card .in{position:relative;padding:24px}
+.kicker{letter-spacing:.42em;font-size:13px;text-transform:uppercase;color:var(--gold2);opacity:.85}
+.names{font-family:"Great Vibes",cursive;font-size:clamp(52px,9vw,124px);line-height:1.05;margin:.18em 0 .05em;color:#fff5e8;text-shadow:0 0 40px rgba(255,180,110,.35)}
+.sub{font-style:italic;font-size:clamp(18px,2.3vw,26px);opacity:.85}
+.goldline{width:min(360px,60vw);height:22px;margin:16px auto 26px}
+.goldline path{stroke:var(--gold);stroke-width:1.5;fill:none;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s .5s ease forwards;filter:drop-shadow(0 0 4px rgba(246,200,120,.7))}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cta{appearance:none;border:1px solid var(--gold);background:rgba(232,194,122,.12);color:#fff5e8;font:italic 500 21px "Cormorant Garamond",serif;padding:13px 30px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:12px;transition:background .25s,transform .2s,box-shadow .25s;box-shadow:0 0 0 0 rgba(232,194,122,.4);animation:pulse 2.6s 2s infinite}
+.cta:hover{background:rgba(232,194,122,.26);transform:translateY(-1px)}
+.cta.ghost{border-color:rgba(232,194,122,.45);background:transparent;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,194,122,.45)}70%{box-shadow:0 0 0 16px rgba(232,194,122,0)}100%{box-shadow:0 0 0 0 rgba(232,194,122,0)}}
+.cta svg{width:18px;height:18px;fill:var(--rose)}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.hint{margin-top:22px;font-size:14px;opacity:.5;letter-spacing:.04em}
+.petal{position:absolute;top:-30px;width:12px;height:10px;border-radius:12px 0 12px 0;background:linear-gradient(135deg,#f6c7c3,#e48f97);opacity:.0;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{0%{transform:translate(0,-20px) rotate(0);opacity:0}10%{opacity:.75}100%{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.petal{display:none}.cta{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="fwd" class="film" src="film.mp4" preload="auto" playsinline poster="poster.jpg"></video>
+  <video id="rev" class="film" src="film-reverse.mp4" preload="auto" playsinline muted></video>
+  <div id="tint"></div>
+  <div id="revtag"><span>&#10226;</span>&nbsp; rewinding through the years</div>
+
+  <div id="chrome">
+    <div id="thread" aria-label="Seek">
+      <svg id="tsvg" preserveAspectRatio="none"><path id="base"/><path id="prog"/><g id="beads"></g></svg>
+      <svg id="heart" viewBox="0 0 24 24"><path fill="#f2a6ad" stroke="#fff3ea" stroke-width="1.2" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.1 0 3.7 1.2 4.4 2.6h2C13.7 6.2 15.3 5 17.4 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>
+      <div id="tip"></div>
+    </div>
+    <div id="row">
+      <button class="btn" id="bRev" title="Rewind through the years (R)"><svg viewBox="0 0 24 24"><path d="M11 6v12L2.5 12zM21 6v12l-8.5-6z"/></svg></button>
+      <button class="btn big" id="bPlay" title="Play / pause (space)"><svg viewBox="0 0 24 24" id="iPlay"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <button class="btn" id="bFwd" title="Play forward"><svg viewBox="0 0 24 24"><path d="M3 6v12l8.5-6zM13 6v12l8.5-6z"/></svg></button>
+      <div id="rate" title="Speed ([ and ])">1×</div>
+      <div id="time">0:00 / 0:44</div>
+      <div id="chap"></div>
+      <div class="sp"></div>
+      <div id="keys">space · R rewind · ← → · M · F</div>
+      <button class="btn" id="bMute" title="Mute (M)"><svg viewBox="0 0 24 24" id="iMute"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M4 9h4l5-4v14l-5-4H4z"/></svg></button>
+      <a class="btn" id="bDl" href="film.mp4" download="Muskaan-Kartikeya-Through-The-Years.mp4" title="Download the film"><svg viewBox="0 0 24 24"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a>
+      <button class="btn" id="bFs" title="Fullscreen (F)"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
+    </div>
+  </div>
+
+  <div class="card" id="start">
+    <div class="bg"></div>
+    <div class="in">
+      <div class="kicker">Through the Years</div>
+      <div class="names">Muskaan &amp; Kartikeya</div>
+      <div class="sub">from Class 6, to forever</div>
+      <svg class="goldline" viewBox="0 0 360 22"><path d="M2 14 C 90 2, 150 22, 180 12 S 290 2, 358 12"/></svg>
+      <button class="cta" id="begin"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.1 0 3.7 1.2 4.4 2.6h2C13.7 6.2 15.3 5 17.4 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>Begin our story</button>
+      <div class="hint">sound on · 44 seconds</div>
+    </div>
+  </div>
+
+  <div class="card hide" id="end">
+    <div class="bg"></div>
+    <div class="in">
+      <div class="names">here's to eternity</div>
+      <svg class="goldline" viewBox="0 0 360 22"><path d="M2 14 C 90 2, 150 22, 180 12 S 290 2, 358 12"/></svg>
+      <div class="ctas">
+        <button class="cta" id="again"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.1 0 3.7 1.2 4.4 2.6h2C13.7 6.2 15.3 5 17.4 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>Watch again</button>
+        <button class="cta ghost" id="rewindAll">&#10226;&nbsp; Rewind through the years</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), fwd = $('fwd'), rev = $('rev');
+  const BP = 0.891, J0 = 16 * BP;
+  const CHAPTERS = [
+    { t: 0, name: 'The school years' },
+    { t: J0, name: 'And then, us' },
+    { t: J0 + 4 * BP, name: 'Drawn with love' },
+    { t: J0 + 11 * BP, name: 'Then came a yes' },
+    { t: J0 + 17 * BP, name: 'And we said forever' },
+  ];
+  let D = 43.6, dir = 1, playing = false, rate = 1, muted = false, started = false, swapping = false;
+  const RATES = [0.5, 0.75, 1, 1.25, 1.5, 2];
+  fwd.addEventListener('loadedmetadata', () => { D = fwd.duration || D; layout(); });
+  rev.volume = 0.45;
+
+  const filmT = () => dir === 1 ? fwd.currentTime : Math.max(0, D - rev.currentTime);
+  const active = () => dir === 1 ? fwd : rev;
+  const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+  function setIcon() {
+    $('iPlay').innerHTML = playing ? '<path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/>' : '<path d="M7 4.5v15l13-7.5z"/>';
+    $('bRev').classList.toggle('on', dir === -1 && playing);
+    $('bFwd').classList.toggle('on', dir === 1 && playing);
+  }
+  function play() {
+    started = true; $('start').classList.add('hide'); $('end').classList.add('hide');
+    const v = active(); v.playbackRate = rate;
+    fwd.muted = muted || dir === -1; rev.muted = muted || dir === 1;
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+    playing = true; setIcon(); poke();
+  }
+  function pause() { fwd.pause(); rev.pause(); playing = false; setIcon(); poke(); }
+  function toggle() { playing ? pause() : (atEnd() && dir === 1 ? (seek(0), play()) : play()); }
+  const atEnd = () => filmT() >= D - 0.05;
+
+  function setDir(d, andPlay) {
+    if (d === dir) { if (andPlay) play(); return; }
+    const t = filmT(), was = playing || andPlay; pause();
+    const target = d === 1 ? fwd : rev, tt = d === 1 ? t : D - t;
+    swapping = true;
+    const done = () => { target.removeEventListener('seeked', done); dir = d; stage.classList.toggle('reversing', d === -1); swapping = false; if (was) play(); else setIcon(); };
+    target.addEventListener('seeked', done); target.currentTime = Math.min(Math.max(tt, 0), D - 0.01);
+  }
+  function seek(t) {
+    t = Math.min(Math.max(t, 0), D - 0.02);
+    if (dir === 1) fwd.currentTime = t; else rev.currentTime = D - t;
+    draw(t);
+  }
+  [fwd, rev].forEach(v => v.addEventListener('ended', () => {
+    playing = false; setIcon();
+    if (v === fwd) { $('end').classList.remove('hide'); }
+    else { setDir(1, false); fwd.currentTime = 0; $('start').classList.remove('hide'); }
+  }));
+
+  // ---- the gold thread seek bar ----
+  const th = $('thread'), svg = $('tsvg'), base = $('base'), prog = $('prog'), heart = $('heart'), tip = $('tip');
+  let len = 1, W = 1;
+  function layout() {
+    W = th.clientWidth; const H = th.clientHeight, y = H / 2, a = 3;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    let d = `M0 ${y}`;
+    for (let x = 0; x <= W; x += 8) d += ` L${x} ${(y + a * Math.sin(x / W * Math.PI * 6)).toFixed(2)}`;
+    base.setAttribute('d', d); prog.setAttribute('d', d);
+    len = prog.getTotalLength(); prog.style.strokeDasharray = len;
+    const g = $('beads'); g.innerHTML = '';
+    CHAPTERS.forEach((c, i) => {
+      const p = prog.getPointAtLength(len * c.t / D);
+      const b = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      b.setAttribute('cx', p.x); b.setAttribute('cy', p.y); b.setAttribute('r', i ? 4 : 3.2); b.setAttribute('class', 'bead'); b.dataset.i = i;
+      g.appendChild(b);
+    });
+    draw(filmT());
+  }
+  function draw(t) {
+    const f = Math.min(1, Math.max(0, t / D)), p = prog.getPointAtLength(len * f);
+    prog.style.strokeDashoffset = len * (1 - f);
+    heart.style.left = p.x + 'px'; heart.style.top = p.y + 'px';
+    document.querySelectorAll('.bead').forEach(b => b.classList.toggle('done', CHAPTERS[b.dataset.i].t <= t + 0.05));
+    $('time').textContent = fmt(t) + ' / ' + fmt(D);
+    let c = CHAPTERS[0]; CHAPTERS.forEach(x => { if (x.t <= t + 0.05) c = x; });
+    $('chap').textContent = started ? c.name : '';
+  }
+  const xToT = x => { const r = th.getBoundingClientRect(); return Math.min(1, Math.max(0, (x - r.left) / r.width)) * D; };
+  function nearChapter(t) { let best = null; CHAPTERS.forEach(c => { if (Math.abs(c.t - t) < D * 0.012) best = c; }); return best; }
+  let drag = false, resume = false;
+  th.addEventListener('pointermove', e => {
+    const t = xToT(e.clientX), c = nearChapter(t), r = th.getBoundingClientRect();
+    tip.style.left = (e.clientX - r.left) + 'px';
+    tip.textContent = c ? c.name + ' · ' + fmt(c.t) : fmt(t);
+    if (drag) seek(t);
+  });
+  th.addEventListener('pointerdown', e => {
+    drag = true; resume = playing; pause(); th.setPointerCapture(e.pointerId);
+    const t = xToT(e.clientX), c = nearChapter(t); seek(c ? c.t : t); started = true; $('start').classList.add('hide'); $('end').classList.add('hide');
+  });
+  th.addEventListener('pointerup', () => { drag = false; if (resume) play(); });
+
+  // ---- controls ----
+  $('bPlay').onclick = toggle;
+  $('bRev').onclick = () => (dir === -1 && playing) ? pause() : setDir(-1, true);
+  $('bFwd').onclick = () => (dir === 1 && playing) ? pause() : setDir(1, true);
+  function setRate(r) { rate = r; fwd.playbackRate = rev.playbackRate = r; $('rate').textContent = String(r).replace(/^0/, '') + '×'; poke(); }
+  $('rate').onclick = () => setRate(RATES[(RATES.indexOf(rate) + 1) % RATES.length]);
+  function setMute(m) {
+    muted = m; fwd.muted = m || dir === -1; rev.muted = m || dir === 1;
+    $('iMute').innerHTML = m ? '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8"/>'
+                             : '<path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M4 9h4l5-4v14l-5-4H4z"/>';
+  }
+  $('bMute').onclick = () => setMute(!muted);
+  const fs = () => document.fullscreenElement ? document.exitFullscreen() : (stage.requestFullscreen ? stage.requestFullscreen() : fwd.webkitEnterFullscreen && fwd.webkitEnterFullscreen());
+  $('bFs').onclick = fs;
+  $('begin').onclick = () => { seek(0); play(); };
+  $('again').onclick = () => { setDir(1, false); seek(0); play(); };
+  $('rewindAll').onclick = () => setDir(-1, true);
+  stage.addEventListener('click', e => { if (e.target === fwd || e.target === rev || e.target.id === 'tint') toggle(); });
+
+  window.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (k === ' ' || k === 'k') toggle();
+    else if (k === 'r' || k === 'R') $('bRev').onclick();
+    else if (k === 'ArrowLeft') seek(filmT() - (e.shiftKey ? 1 : 5));
+    else if (k === 'ArrowRight') seek(filmT() + (e.shiftKey ? 1 : 5));
+    else if (k === '[') setRate(RATES[Math.max(0, RATES.indexOf(rate) - 1)]);
+    else if (k === ']') setRate(RATES[Math.min(RATES.length - 1, RATES.indexOf(rate) + 1)]);
+    else if (k === 'm' || k === 'M') setMute(!muted);
+    else if (k === 'f' || k === 'F') fs();
+    else if (k === '0' || k === 'Home') { setDir(1, false); seek(0); }
+    else return;
+    e.preventDefault(); poke();
+  });
+
+  // ---- auto-hide chrome while playing ----
+  let idleT = 0;
+  function poke() { stage.classList.remove('idle'); clearTimeout(idleT); if (playing) idleT = setTimeout(() => { if (playing && !drag) stage.classList.add('idle'); }, 2400); }
+  ['pointermove', 'pointerdown', 'touchstart'].forEach(ev => window.addEventListener(ev, poke, { passive: true }));
+
+  (function loop() { if (!swapping) draw(filmT()); requestAnimationFrame(loop); })();
+  window.addEventListener('resize', layout);
+  layout();
+
+  // ---- petals on the cards ----
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.card').forEach(card => {
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div'); p.className = 'petal';
+        p.style.left = (Math.random() * 100) + '%';
+        p.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+        p.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+        p.style.animationDuration = (9 + Math.random() * 9) + 's';
+        p.style.animationDelay = (-Math.random() * 16) + 's';
+        p.style.transform = `scale(${0.6 + Math.random() * 0.7})`;
+        card.appendChild(p);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

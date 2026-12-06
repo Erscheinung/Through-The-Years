@@ -1,0 +1,12 @@
+{
+  "name": "through-the-years",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Muskaan & Kartikeya, from Class 6 to forever. A short film with a custom player.",
+  "scripts": {
+    "deploy": "gh-pages -d site"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}
