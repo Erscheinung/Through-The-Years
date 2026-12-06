@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Muskaan &amp; Kartikeya · Through the Years</title>
-<meta name="description" content="From Class 6 to forever. Here's to eternity.">
+<meta name="description" content="From Grade 5 to forever. Here's to eternity.">
 <meta property="og:title" content="Muskaan & Kartikeya · Through the Years">
-<meta property="og:description" content="From Class 6 to forever. Here's to eternity.">
+<meta property="og:description" content="From Grade 5 to forever. Here's to eternity.">
 <meta property="og:image" content="poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -63,9 +63,14 @@ html,body{margin:0;height:100%;background:var(--ink);color:var(--cream);overflow
 .kicker{letter-spacing:.42em;font-size:13px;text-transform:uppercase;color:var(--gold2);opacity:.85}
 .names{font-family:"Great Vibes",cursive;font-size:clamp(52px,9vw,124px);line-height:1.05;margin:.18em 0 .05em;color:#fff5e8;text-shadow:0 0 40px rgba(255,180,110,.35)}
 .sub{font-style:italic;font-size:clamp(18px,2.3vw,26px);opacity:.85}
-.goldline{width:min(360px,60vw);height:22px;margin:16px auto 26px}
-.goldline path{stroke:var(--gold);stroke-width:1.5;fill:none;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s .5s ease forwards;filter:drop-shadow(0 0 4px rgba(246,200,120,.7))}
+.goldline{display:block;width:min(440px,74vw);height:auto;aspect-ratio:400/40;margin:18px auto 30px;overflow:visible}
+.goldline path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.goldline .knot{stroke:#f3d596;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 3px rgba(246,200,120,.85));animation:draw 1.5s .45s cubic-bezier(.65,0,.35,1) forwards,breathe 4.5s 2.4s ease-in-out infinite}
+.goldline .arm{stroke:url(#gl-fade);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 2.5px rgba(246,200,120,.6));animation:draw 1.6s 1.35s cubic-bezier(.33,0,.2,1) forwards}
+.goldline .glint{stroke:#fff6de;stroke-width:2.2;stroke-dasharray:.06 1.2;stroke-dashoffset:.06;opacity:0;filter:drop-shadow(0 0 5px rgba(255,236,190,1));animation:glint 4.8s 3.1s ease-in-out infinite}
 @keyframes draw{to{stroke-dashoffset:0}}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.72}}
+@keyframes glint{0%{stroke-dashoffset:.06;opacity:0}8%{opacity:1}55%{stroke-dashoffset:-1.1;opacity:0}100%{stroke-dashoffset:-1.1;opacity:0}}
 .cta{appearance:none;border:1px solid var(--gold);background:rgba(232,194,122,.12);color:#fff5e8;font:italic 500 21px "Cormorant Garamond",serif;padding:13px 30px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:12px;transition:background .25s,transform .2s,box-shadow .25s;box-shadow:0 0 0 0 rgba(232,194,122,.4);animation:pulse 2.6s 2s infinite}
 .cta:hover{background:rgba(232,194,122,.26);transform:translateY(-1px)}
 .cta.ghost{border-color:rgba(232,194,122,.45);background:transparent;animation:none}
@@ -76,6 +81,7 @@ html,body{margin:0;height:100%;background:var(--ink);color:var(--cream);overflow
 .petal{position:absolute;top:-30px;width:12px;height:10px;border-radius:12px 0 12px 0;background:linear-gradient(135deg,#f6c7c3,#e48f97);opacity:.0;animation:fall linear infinite;pointer-events:none}
 @keyframes fall{0%{transform:translate(0,-20px) rotate(0);opacity:0}10%{opacity:.75}100%{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:0}}
 @media (prefers-reduced-motion:reduce){.petal{display:none}.cta{animation:none}}
+#end .goldline .arm{stroke:url(#gl-fade2)}
 </style>
 </head>
 <body>
@@ -111,8 +117,15 @@ html,body{margin:0;height:100%;background:var(--ink);color:var(--cream);overflow
     <div class="in">
       <div class="kicker">Through the Years</div>
       <div class="names">Muskaan &amp; Kartikeya</div>
-      <div class="sub">from Class 6, to forever</div>
-      <svg class="goldline" viewBox="0 0 360 22"><path d="M2 14 C 90 2, 150 22, 180 12 S 290 2, 358 12"/></svg>
+      <div class="sub">from Grade 5 to forever</div>
+      <svg class="goldline" viewBox="0 0 400 40" aria-hidden="true">
+        <defs><linearGradient id="gl-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="0">
+          <stop offset="0" stop-color="#e8c27a" stop-opacity="0"/><stop offset=".22" stop-color="#e8c27a" stop-opacity=".85"/>
+          <stop offset=".5" stop-color="#f6dfae"/><stop offset=".78" stop-color="#e8c27a" stop-opacity=".85"/><stop offset="1" stop-color="#e8c27a" stop-opacity="0"/></linearGradient></defs>
+        <path class="knot" pathLength="1" d="M200 20 C 191 9, 176 9, 176 20 C 176 31, 191 31, 200 20 C 209 9, 224 9, 224 20 C 224 31, 209 31, 200 20"/>
+        <path class="arm" pathLength="1" d="M176 20 C 150 20, 132 13, 104 15.5 S 52 24, 8 20"/><path class="arm" pathLength="1" d="M224 20 C 250 20, 268 13, 296 15.5 S 348 24, 392 20"/>
+        <path class="glint" pathLength="1" d="M176 20 C 150 20, 132 13, 104 15.5 S 52 24, 8 20"/><path class="glint" pathLength="1" d="M224 20 C 250 20, 268 13, 296 15.5 S 348 24, 392 20"/>
+      </svg>
       <button class="cta" id="begin"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.1 0 3.7 1.2 4.4 2.6h2C13.7 6.2 15.3 5 17.4 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>Begin our story</button>
       <div class="hint">sound on · 44 seconds</div>
     </div>
@@ -122,7 +135,14 @@ html,body{margin:0;height:100%;background:var(--ink);color:var(--cream);overflow
     <div class="bg"></div>
     <div class="in">
       <div class="names">here's to eternity</div>
-      <svg class="goldline" viewBox="0 0 360 22"><path d="M2 14 C 90 2, 150 22, 180 12 S 290 2, 358 12"/></svg>
+      <svg class="goldline" viewBox="0 0 400 40" aria-hidden="true">
+        <defs><linearGradient id="gl-fade2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="0">
+          <stop offset="0" stop-color="#e8c27a" stop-opacity="0"/><stop offset=".22" stop-color="#e8c27a" stop-opacity=".85"/>
+          <stop offset=".5" stop-color="#f6dfae"/><stop offset=".78" stop-color="#e8c27a" stop-opacity=".85"/><stop offset="1" stop-color="#e8c27a" stop-opacity="0"/></linearGradient></defs>
+        <path class="knot" pathLength="1" d="M200 20 C 191 9, 176 9, 176 20 C 176 31, 191 31, 200 20 C 209 9, 224 9, 224 20 C 224 31, 209 31, 200 20"/>
+        <path class="arm" pathLength="1" d="M176 20 C 150 20, 132 13, 104 15.5 S 52 24, 8 20"/><path class="arm" pathLength="1" d="M224 20 C 250 20, 268 13, 296 15.5 S 348 24, 392 20"/>
+        <path class="glint" pathLength="1" d="M176 20 C 150 20, 132 13, 104 15.5 S 52 24, 8 20"/><path class="glint" pathLength="1" d="M224 20 C 250 20, 268 13, 296 15.5 S 348 24, 392 20"/>
+      </svg>
       <div class="ctas">
         <button class="cta" id="again"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.1 0 3.7 1.2 4.4 2.6h2C13.7 6.2 15.3 5 17.4 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>Watch again</button>
         <button class="cta ghost" id="rewindAll">&#10226;&nbsp; Rewind through the years</button>
